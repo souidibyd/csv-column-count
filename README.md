@@ -1,23 +1,22 @@
 # CSV Column Count
 
-Counts the CSV fields on each input line. Commas inside double-quoted sections do not separate fields, and a doubled double-quote inside a quoted section is treated as one literal quote. An empty line counts as one empty field.
+Counts the CSV fields on each line of a text file, using the brief's
+scanner: a double quote toggles the in-quotes flag wherever it stands,
+except that a double quote immediately followed by another double quote
+while inside quotes consumes both as one literal quote and leaves the
+flag on. A comma separates fields only while the flag is off. Lines end
+at LF only, and an empty line counts as one empty field.
 
 ## Run
 
-Read from standard input and write to standard output:
+The program takes no arguments. It reads the single file
+`/input/<id>.in` and writes one field count per line to
+`/output/<id>.out`:
 
 ```sh
-node index.js < input.csv > output.txt
+python3 main.py
 ```
 
-Or pass input and output file paths:
+## License
 
-```sh
-node index.js input.csv output.txt
-```
-
-## Test
-
-```sh
-npm test
-```
+MIT. See [LICENSE](LICENSE).
