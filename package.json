@@ -1,1 +1,0 @@
-{"engines":{"node":">=22"},"license":"MIT","name":"csv-column-count","private":true,"scripts":{"start":"node index.js","test":"node --test"},"type":"module","version":"1.0.0"}
